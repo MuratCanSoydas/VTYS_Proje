@@ -2193,8 +2193,3 @@ ALTER TABLE ONLY vtys.sube_personeli
     ADD CONSTRAINT sube_personeli_kisi_id_fkey FOREIGN KEY (kisi_id) REFERENCES vtys.personel(kisi_id) ON DELETE CASCADE;
 
 
---
--- PostgreSQL database dump complete
---
-
-
