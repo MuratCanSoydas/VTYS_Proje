@@ -1,0 +1,42 @@
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.exe
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.deps.json
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.runtimeconfig.json
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.pdb
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.csproj.AssemblyReference.cache
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.AssemblyInfoInputs.cache
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.AssemblyInfo.cs
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.csproj.CoreCompileInputs.cache
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKarg.A44D406B.Up2Date
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\refint\VTYSKargoApp.dll
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.pdb
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.genruntimeconfig.cache
+C:\Users\WiN11\Desktop\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\ref\VTYSKargoApp.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.exe
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.deps.json
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.runtimeconfig.json
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.runtimeconfig.dev.json
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\VTYSKargoApp.pdb
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.csproj.AssemblyReference.cache
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.AssemblyInfoInputs.cache
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.AssemblyInfo.cs
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKarg.A44D406B.Up2Date
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\refint\VTYSKargoApp.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.pdb
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.genruntimeconfig.cache
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\ref\VTYSKargoApp.dll
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.AnaForm.resources
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.BaglantiFormu.resources
+C:\Users\Lenovo\Desktop\VTYS Proje\VTYSKargoApp\VTYSKargoApp\obj\Debug\net8.0-windows\VTYSKargoApp.csproj.GenerateResource.cache
