@@ -43,9 +43,11 @@ Sekmeler
      durumu tetikleyici ile "odendi" olur)
    - "Secili Odemeyi Sil" -> secili odemeyi siler ve fatura durumunu gunceller.
 4) Kurye ve Sefer
-   - Kurye ve sefer listeleri, kuryenin acik dagitim gorevi sayisi.
-   - "Secili Kuryeyi Aktif / Pasif Yap": tamamlanmamis gorevi olan kurye
-     pasife alinmak istendiginde veritabani tetikleyicisi hata dondurur.
+   - Kurye ve sefer listeleri, kuryenin acik dagitim gorevi sayisi, kurye arama.
+   - "Yeni Kurye Ekle": kisi + personel + kurye + adres kayitlari tek transaction icinde eklenir.
+   - "Secili Kuryeyi Sil" / "Secili Kuryeyi Aktif / Pasif Yap": tamamlanmamis gorevi
+     olan kurye pasife alinmak istendiginde veritabani tetikleyicisi hata dondurur.
+   - "Yeni Sefer Ekle", "Sefer Durumu Guncelle" ve "Secili Seferi Sil" islemleri.
 5) Sikayet ve Iade Talepleri
    - Talep listesi, yeni talep ekleme, talep durumu guncelleme ve silme.
      (Talebi yalnizca o gonderinin gondericisi veya alicisi acabilir;
@@ -59,3 +61,5 @@ BaglantiFormu.cs        Baglanti bilgisi penceresi
 AnaForm.cs              Sekmeli ana ekran
 MusteriEkleFormu.cs     Yeni musteri penceresi
 YeniGonderiFormu.cs     Yeni gonderi penceresi
+KuryeEkleFormu.cs       Yeni kurye penceresi
+SeferEkleFormu.cs       Yeni sefer penceresi

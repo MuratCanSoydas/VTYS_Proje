@@ -81,12 +81,15 @@ namespace VTYSKargoApp
                 "SELECT sube_id, sube_adi FROM sube WHERE aktif_mi ORDER BY sube_adi;");
             ComboDoldur(cmbSube, subeler, "sube_adi", "sube_id");
 
-            DataTable personeller = Veritabani.Sorgula(
-                "SELECT p.kisi_id, k.ad || ' ' || k.soyad || ' (' || p.sicil_no || ')' AS personel_adi " +
-                "FROM personel p JOIN kisi k ON k.kisi_id = p.kisi_id ORDER BY k.ad;");
-            ComboDoldur(cmbPersonel, personeller, "personel_adi", "kisi_id");
-
+            PersonelCombosunuDoldur();
             KuryeCombosunuDoldur();
+
+            cmbSeferDurumu.Items.Clear();
+            cmbSeferDurumu.Items.Add("planlandi");
+            cmbSeferDurumu.Items.Add("yolda");
+            cmbSeferDurumu.Items.Add("tamamlandi");
+            cmbSeferDurumu.Items.Add("iptal");
+            cmbSeferDurumu.SelectedIndex = 0;
 
             cmbOdemeYontemi.Items.Clear();
             cmbOdemeYontemi.Items.Add("nakit");
@@ -107,6 +110,14 @@ namespace VTYSKargoApp
             cmbTalepDurumu.SelectedIndex = 0;
 
             TalepCombolariniDoldur();
+        }
+
+        private void PersonelCombosunuDoldur()
+        {
+            DataTable personeller = Veritabani.Sorgula(
+                "SELECT p.kisi_id, k.ad || ' ' || k.soyad || ' (' || p.sicil_no || ')' AS personel_adi " +
+                "FROM personel p JOIN kisi k ON k.kisi_id = p.kisi_id ORDER BY k.ad;");
+            ComboDoldur(cmbPersonel, personeller, "personel_adi", "kisi_id");
         }
 
         private void KuryeCombosunuDoldur()
@@ -670,9 +681,9 @@ namespace VTYSKargoApp
             }
         }
 
-        private void FiloyuYukle()
+        private void FiloyuYukle(string kuryeArama = null)
         {
-            dgvKuryeler.DataSource = Veritabani.Sorgula(
+            string kuryeSql =
                 "SELECT ku.kisi_id, k.ad, k.soyad, ku.ehliyet_sinifi, ku.aktif_mi, " +
                 "       s.sube_adi, p.sicil_no, " +
                 "       (SELECT count(*) FROM dagitim_gorevi dg " +
@@ -681,8 +692,22 @@ namespace VTYSKargoApp
                 "FROM kurye ku " +
                 "JOIN personel p ON p.kisi_id = ku.kisi_id " +
                 "JOIN kisi k ON k.kisi_id = ku.kisi_id " +
-                "JOIN sube s ON s.sube_id = p.sube_id " +
-                "ORDER BY ku.kisi_id;");
+                "JOIN sube s ON s.sube_id = p.sube_id ";
+
+            if (!string.IsNullOrWhiteSpace(kuryeArama))
+            {
+                kuryeSql +=
+                    "WHERE (k.ad || ' ' || k.soyad) ILIKE @ara " +
+                    "   OR p.sicil_no ILIKE @ara " +
+                    "   OR s.sube_adi ILIKE @ara " +
+                    "ORDER BY ku.kisi_id;";
+                dgvKuryeler.DataSource = Veritabani.Sorgula(kuryeSql, Veritabani.P("@ara", "%" + kuryeArama.Trim() + "%"));
+            }
+            else
+            {
+                kuryeSql += "ORDER BY ku.kisi_id;";
+                dgvKuryeler.DataSource = Veritabani.Sorgula(kuryeSql);
+            }
 
             dgvSeferler.DataSource = Veritabani.Sorgula(
                 "SELECT se.sefer_id, a.plaka, a.marka_model, " +
@@ -702,7 +727,93 @@ namespace VTYSKargoApp
         {
             try
             {
+                FiloyuYukle(txtKuryeAra.Text);
+            }
+            catch (Exception hata)
+            {
+                HataGoster(hata);
+            }
+        }
+
+        private void btnKuryeAra_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                FiloyuYukle(txtKuryeAra.Text);
+            }
+            catch (Exception hata)
+            {
+                HataGoster(hata);
+            }
+        }
+
+        private void txtKuryeAra_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnKuryeAra_Click(sender, EventArgs.Empty);
+            }
+        }
+
+        private void btnKuryeTemizle_Click(object sender, EventArgs e)
+        {
+            txtKuryeAra.Clear();
+            try
+            {
                 FiloyuYukle();
+            }
+            catch (Exception hata)
+            {
+                HataGoster(hata);
+            }
+        }
+
+        private void btnYeniKurye_Click(object sender, EventArgs e)
+        {
+            using (KuryeEkleFormu form = new KuryeEkleFormu())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        txtKuryeAra.Clear();
+                        FiloyuYukle();
+                        KuryeCombosunuDoldur();
+                        PersonelCombosunuDoldur();
+                    }
+                    catch (Exception hata)
+                    {
+                        HataGoster(hata);
+                    }
+                }
+            }
+        }
+
+        private void btnKuryeSil_Click(object sender, EventArgs e)
+        {
+            long kuryeId = SeciliId(dgvKuryeler, "kisi_id");
+            if (kuryeId < 0)
+            {
+                MessageBox.Show("Önce silinecek bir kurye seçin.", "Bilgi");
+                return;
+            }
+
+            DialogResult onay = MessageBox.Show(
+                "Seçili kurye silinsin mi?", "Onay",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (onay != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Veritabani.Calistir("DELETE FROM kisi WHERE kisi_id = @kisi;",
+                    Veritabani.P("@kisi", kuryeId));
+
+                FiloyuYukle(txtKuryeAra.Text);
+                KuryeCombosunuDoldur();
+                PersonelCombosunuDoldur();
+                MessageBox.Show("Kurye silindi.", "Tamam");
             }
             catch (Exception hata)
             {
@@ -724,10 +835,110 @@ namespace VTYSKargoApp
                 Veritabani.Calistir("UPDATE kurye SET aktif_mi = NOT aktif_mi WHERE kisi_id = @kurye;",
                     Veritabani.P("@kurye", kuryeId));
 
-                FiloyuYukle();
+                FiloyuYukle(txtKuryeAra.Text);
                 SatirSec(dgvKuryeler, "kisi_id", kuryeId);
                 KuryeCombosunuDoldur();
                 MessageBox.Show("Kurye aktiflik durumu güncellendi.", "Tamam");
+            }
+            catch (Exception hata)
+            {
+                HataGoster(hata);
+            }
+        }
+
+        private void dgvSeferler_SelectionChanged(object sender, EventArgs e)
+        {
+            DataGridViewRow satir = dgvSeferler.SelectedRows.Count > 0
+                ? dgvSeferler.SelectedRows[0]
+                : dgvSeferler.CurrentRow;
+            if (satir == null)
+                return;
+
+            object durum = satir.Cells["sefer_durumu"].Value;
+            if (durum != null && durum != DBNull.Value)
+            {
+                int indeks = cmbSeferDurumu.Items.IndexOf(durum.ToString());
+                if (indeks >= 0)
+                    cmbSeferDurumu.SelectedIndex = indeks;
+            }
+        }
+
+        private void btnYeniSefer_Click(object sender, EventArgs e)
+        {
+            using (SeferEkleFormu form = new SeferEkleFormu())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        FiloyuYukle(txtKuryeAra.Text);
+                    }
+                    catch (Exception hata)
+                    {
+                        HataGoster(hata);
+                    }
+                }
+            }
+        }
+
+        private void btnSeferDurumGuncelle_Click(object sender, EventArgs e)
+        {
+            long seferId = SeciliId(dgvSeferler, "sefer_id");
+            if (seferId < 0)
+            {
+                MessageBox.Show("Önce bir sefer seçin.", "Bilgi");
+                return;
+            }
+            if (cmbSeferDurumu.SelectedItem == null)
+            {
+                MessageBox.Show("Sefer durumunu seçin.", "Bilgi");
+                return;
+            }
+
+            string yeniDurum = cmbSeferDurumu.SelectedItem.ToString();
+
+            try
+            {
+                Veritabani.Calistir(
+                    "UPDATE sefer SET sefer_durumu = @durum::sefer_durumu_turu, " +
+                    "    varis_zamani = CASE WHEN @durum = 'tamamlandi' AND varis_zamani IS NULL " +
+                    "                        THEN GREATEST(kalkis_zamani, now()) ELSE varis_zamani END " +
+                    "WHERE sefer_id = @sefer;",
+                    Veritabani.P("@durum", yeniDurum),
+                    Veritabani.P("@sefer", seferId));
+
+                FiloyuYukle(txtKuryeAra.Text);
+                SatirSec(dgvSeferler, "sefer_id", seferId);
+                MessageBox.Show("Sefer durumu güncellendi.", "Tamam");
+            }
+            catch (Exception hata)
+            {
+                HataGoster(hata);
+            }
+        }
+
+        private void btnSeferSil_Click(object sender, EventArgs e)
+        {
+            long seferId = SeciliId(dgvSeferler, "sefer_id");
+            if (seferId < 0)
+            {
+                MessageBox.Show("Önce silinecek bir sefer seçin.", "Bilgi");
+                return;
+            }
+
+            DialogResult onay = MessageBox.Show(
+                "Seçili sefer silinsin mi?", "Onay",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (onay != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Veritabani.Calistir("DELETE FROM sefer WHERE sefer_id = @sefer;",
+                    Veritabani.P("@sefer", seferId));
+
+                FiloyuYukle(txtKuryeAra.Text);
+                MessageBox.Show("Sefer silindi.", "Tamam");
             }
             catch (Exception hata)
             {

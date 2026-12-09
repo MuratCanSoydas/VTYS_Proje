@@ -8,7 +8,13 @@
     <Compile Update="BaglantiFormu.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="KuryeEkleFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="MusteriEkleFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SeferEkleFormu.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="YeniGonderiFormu.cs">

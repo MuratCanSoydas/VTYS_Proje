@@ -78,6 +78,17 @@ namespace VTYSKargoApp
             this.dgvSeferler = new System.Windows.Forms.DataGridView();
             this.btnKuryeAktiflik = new System.Windows.Forms.Button();
             this.btnFiloYenile = new System.Windows.Forms.Button();
+            this.btnYeniKurye = new System.Windows.Forms.Button();
+            this.btnKuryeSil = new System.Windows.Forms.Button();
+            this.lblKuryeAra = new System.Windows.Forms.Label();
+            this.txtKuryeAra = new System.Windows.Forms.TextBox();
+            this.btnKuryeAra = new System.Windows.Forms.Button();
+            this.btnKuryeTemizle = new System.Windows.Forms.Button();
+            this.btnYeniSefer = new System.Windows.Forms.Button();
+            this.btnSeferSil = new System.Windows.Forms.Button();
+            this.lblSeferDurumu = new System.Windows.Forms.Label();
+            this.cmbSeferDurumu = new System.Windows.Forms.ComboBox();
+            this.btnSeferDurumGuncelle = new System.Windows.Forms.Button();
             this.tabTalep = new System.Windows.Forms.TabPage();
             this.dgvTalepler = new System.Windows.Forms.DataGridView();
             this.grpTalep = new System.Windows.Forms.GroupBox();
@@ -720,8 +731,19 @@ namespace VTYSKargoApp
             this.tabFilo.Controls.Add(this.dgvKuryeler);
             this.tabFilo.Controls.Add(this.lblSeferler);
             this.tabFilo.Controls.Add(this.dgvSeferler);
+            this.tabFilo.Controls.Add(this.btnYeniKurye);
+            this.tabFilo.Controls.Add(this.btnKuryeSil);
             this.tabFilo.Controls.Add(this.btnKuryeAktiflik);
             this.tabFilo.Controls.Add(this.btnFiloYenile);
+            this.tabFilo.Controls.Add(this.lblKuryeAra);
+            this.tabFilo.Controls.Add(this.txtKuryeAra);
+            this.tabFilo.Controls.Add(this.btnKuryeAra);
+            this.tabFilo.Controls.Add(this.btnKuryeTemizle);
+            this.tabFilo.Controls.Add(this.btnYeniSefer);
+            this.tabFilo.Controls.Add(this.btnSeferSil);
+            this.tabFilo.Controls.Add(this.lblSeferDurumu);
+            this.tabFilo.Controls.Add(this.cmbSeferDurumu);
+            this.tabFilo.Controls.Add(this.btnSeferDurumGuncelle);
             this.tabFilo.Location = new System.Drawing.Point(4, 24);
             this.tabFilo.Name = "tabFilo";
             this.tabFilo.Padding = new System.Windows.Forms.Padding(3);
@@ -777,26 +799,131 @@ namespace VTYSKargoApp
             this.dgvSeferler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvSeferler.Size = new System.Drawing.Size(1152, 250);
             this.dgvSeferler.TabIndex = 3;
+            this.dgvSeferler.SelectionChanged += new System.EventHandler(this.dgvSeferler_SelectionChanged);
+            // 
+            // btnYeniKurye
+            // 
+            this.btnYeniKurye.Location = new System.Drawing.Point(8, 548);
+            this.btnYeniKurye.Name = "btnYeniKurye";
+            this.btnYeniKurye.Size = new System.Drawing.Size(130, 28);
+            this.btnYeniKurye.TabIndex = 4;
+            this.btnYeniKurye.Text = "Yeni Kurye Ekle";
+            this.btnYeniKurye.UseVisualStyleBackColor = true;
+            this.btnYeniKurye.Click += new System.EventHandler(this.btnYeniKurye_Click);
+            // 
+            // btnKuryeSil
+            // 
+            this.btnKuryeSil.Location = new System.Drawing.Point(146, 548);
+            this.btnKuryeSil.Name = "btnKuryeSil";
+            this.btnKuryeSil.Size = new System.Drawing.Size(130, 28);
+            this.btnKuryeSil.TabIndex = 5;
+            this.btnKuryeSil.Text = "Seçili Kuryeyi Sil";
+            this.btnKuryeSil.UseVisualStyleBackColor = true;
+            this.btnKuryeSil.Click += new System.EventHandler(this.btnKuryeSil_Click);
             // 
             // btnKuryeAktiflik
             // 
-            this.btnKuryeAktiflik.Location = new System.Drawing.Point(8, 550);
+            this.btnKuryeAktiflik.Location = new System.Drawing.Point(284, 548);
             this.btnKuryeAktiflik.Name = "btnKuryeAktiflik";
-            this.btnKuryeAktiflik.Size = new System.Drawing.Size(210, 28);
-            this.btnKuryeAktiflik.TabIndex = 4;
+            this.btnKuryeAktiflik.Size = new System.Drawing.Size(205, 28);
+            this.btnKuryeAktiflik.TabIndex = 6;
             this.btnKuryeAktiflik.Text = "Seçili Kuryeyi Aktif / Pasif Yap";
             this.btnKuryeAktiflik.UseVisualStyleBackColor = true;
             this.btnKuryeAktiflik.Click += new System.EventHandler(this.btnKuryeAktiflik_Click);
             // 
             // btnFiloYenile
             // 
-            this.btnFiloYenile.Location = new System.Drawing.Point(226, 550);
+            this.btnFiloYenile.Location = new System.Drawing.Point(497, 548);
             this.btnFiloYenile.Name = "btnFiloYenile";
-            this.btnFiloYenile.Size = new System.Drawing.Size(110, 28);
-            this.btnFiloYenile.TabIndex = 5;
+            this.btnFiloYenile.Size = new System.Drawing.Size(105, 28);
+            this.btnFiloYenile.TabIndex = 7;
             this.btnFiloYenile.Text = "Listeyi Yenile";
             this.btnFiloYenile.UseVisualStyleBackColor = true;
             this.btnFiloYenile.Click += new System.EventHandler(this.btnFiloYenile_Click);
+            // 
+            // lblKuryeAra
+            // 
+            this.lblKuryeAra.AutoSize = true;
+            this.lblKuryeAra.Location = new System.Drawing.Point(622, 554);
+            this.lblKuryeAra.Name = "lblKuryeAra";
+            this.lblKuryeAra.Size = new System.Drawing.Size(65, 15);
+            this.lblKuryeAra.TabIndex = 8;
+            this.lblKuryeAra.Text = "Kurye Ara";
+            // 
+            // txtKuryeAra
+            // 
+            this.txtKuryeAra.Location = new System.Drawing.Point(692, 550);
+            this.txtKuryeAra.Name = "txtKuryeAra";
+            this.txtKuryeAra.Size = new System.Drawing.Size(200, 23);
+            this.txtKuryeAra.TabIndex = 9;
+            this.txtKuryeAra.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtKuryeAra_KeyDown);
+            // 
+            // btnKuryeAra
+            // 
+            this.btnKuryeAra.Location = new System.Drawing.Point(900, 549);
+            this.btnKuryeAra.Name = "btnKuryeAra";
+            this.btnKuryeAra.Size = new System.Drawing.Size(70, 26);
+            this.btnKuryeAra.TabIndex = 10;
+            this.btnKuryeAra.Text = "Ara";
+            this.btnKuryeAra.UseVisualStyleBackColor = true;
+            this.btnKuryeAra.Click += new System.EventHandler(this.btnKuryeAra_Click);
+            // 
+            // btnKuryeTemizle
+            // 
+            this.btnKuryeTemizle.Location = new System.Drawing.Point(978, 549);
+            this.btnKuryeTemizle.Name = "btnKuryeTemizle";
+            this.btnKuryeTemizle.Size = new System.Drawing.Size(75, 26);
+            this.btnKuryeTemizle.TabIndex = 11;
+            this.btnKuryeTemizle.Text = "Temizle";
+            this.btnKuryeTemizle.UseVisualStyleBackColor = true;
+            this.btnKuryeTemizle.Click += new System.EventHandler(this.btnKuryeTemizle_Click);
+            // 
+            // btnYeniSefer
+            // 
+            this.btnYeniSefer.Location = new System.Drawing.Point(8, 588);
+            this.btnYeniSefer.Name = "btnYeniSefer";
+            this.btnYeniSefer.Size = new System.Drawing.Size(130, 28);
+            this.btnYeniSefer.TabIndex = 12;
+            this.btnYeniSefer.Text = "Yeni Sefer Ekle";
+            this.btnYeniSefer.UseVisualStyleBackColor = true;
+            this.btnYeniSefer.Click += new System.EventHandler(this.btnYeniSefer_Click);
+            // 
+            // btnSeferSil
+            // 
+            this.btnSeferSil.Location = new System.Drawing.Point(146, 588);
+            this.btnSeferSil.Name = "btnSeferSil";
+            this.btnSeferSil.Size = new System.Drawing.Size(130, 28);
+            this.btnSeferSil.TabIndex = 13;
+            this.btnSeferSil.Text = "Seçili Seferi Sil";
+            this.btnSeferSil.UseVisualStyleBackColor = true;
+            this.btnSeferSil.Click += new System.EventHandler(this.btnSeferSil_Click);
+            // 
+            // lblSeferDurumu
+            // 
+            this.lblSeferDurumu.AutoSize = true;
+            this.lblSeferDurumu.Location = new System.Drawing.Point(296, 594);
+            this.lblSeferDurumu.Name = "lblSeferDurumu";
+            this.lblSeferDurumu.Size = new System.Drawing.Size(85, 15);
+            this.lblSeferDurumu.TabIndex = 14;
+            this.lblSeferDurumu.Text = "Sefer durumu";
+            // 
+            // cmbSeferDurumu
+            // 
+            this.cmbSeferDurumu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSeferDurumu.Location = new System.Drawing.Point(388, 590);
+            this.cmbSeferDurumu.Name = "cmbSeferDurumu";
+            this.cmbSeferDurumu.Size = new System.Drawing.Size(135, 23);
+            this.cmbSeferDurumu.TabIndex = 15;
+            // 
+            // btnSeferDurumGuncelle
+            // 
+            this.btnSeferDurumGuncelle.Location = new System.Drawing.Point(531, 589);
+            this.btnSeferDurumGuncelle.Name = "btnSeferDurumGuncelle";
+            this.btnSeferDurumGuncelle.Size = new System.Drawing.Size(165, 27);
+            this.btnSeferDurumGuncelle.TabIndex = 16;
+            this.btnSeferDurumGuncelle.Text = "Sefer Durumu Güncelle";
+            this.btnSeferDurumGuncelle.UseVisualStyleBackColor = true;
+            this.btnSeferDurumGuncelle.Click += new System.EventHandler(this.btnSeferDurumGuncelle_Click);
             // 
             // tabTalep
             // 
@@ -1065,6 +1192,17 @@ namespace VTYSKargoApp
         private System.Windows.Forms.DataGridView dgvSeferler;
         private System.Windows.Forms.Button btnKuryeAktiflik;
         private System.Windows.Forms.Button btnFiloYenile;
+        private System.Windows.Forms.Button btnYeniKurye;
+        private System.Windows.Forms.Button btnKuryeSil;
+        private System.Windows.Forms.Label lblKuryeAra;
+        private System.Windows.Forms.TextBox txtKuryeAra;
+        private System.Windows.Forms.Button btnKuryeAra;
+        private System.Windows.Forms.Button btnKuryeTemizle;
+        private System.Windows.Forms.Button btnYeniSefer;
+        private System.Windows.Forms.Button btnSeferSil;
+        private System.Windows.Forms.Label lblSeferDurumu;
+        private System.Windows.Forms.ComboBox cmbSeferDurumu;
+        private System.Windows.Forms.Button btnSeferDurumGuncelle;
         private System.Windows.Forms.TabPage tabTalep;
         private System.Windows.Forms.DataGridView dgvTalepler;
         private System.Windows.Forms.GroupBox grpTalep;
