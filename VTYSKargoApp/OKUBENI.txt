@@ -1,0 +1,61 @@
+NAKLIYE VE KARGO YONETIM SISTEMI - Windows Forms Arayuzu
+=========================================================
+
+Projeyi acma
+------------
+1. VTYSKargoApp.sln dosyasini Visual Studio 2022 ile acin.
+   (Gerekli: .NET 8 SDK + ".NET Masaustu Gelistirme" is yuku)
+2. Ilk derlemede Npgsql NuGet paketi otomatik olarak indirilir.
+   (Derle > Cozumu Derle)
+3. F5 ile calistirin.
+
+Veritabani
+----------
+Uygulama acilisinda bir baglanti penceresi cikar. Buraya PostgreSQL
+sunucu / port / veritabani / kullanici / sifre bilgilerinizi yazin.
+Veritabaninda "vtys" semasinin (SQL dump dosyasindaki
+tablolar, tetikleyiciler ve saklı yordamlar) kurulu olmasi gerekir.
+Uygulama her baglantida otomatik olarak
+    SET search_path TO vtys, public;
+komutunu calistirir.
+
+Sekmeler
+--------
+1) Gonderiler
+   - Gonderi listesi, arama (takip no / kisi / durum), silme; secilen gonderinin paketleri ve hareket gecmisi.
+   - "Yeni Gonderi Ekle": gonderi + ilk paket + "Kabul Edildi" hareketi
+     tek transaction icinde olusturulur (en az bir paket / en az bir
+     hareket kisitlari DEFERRABLE tetikleyicilerle kontrol edildigi icin).
+     Teslimat adresi listesi yalnizca secilen alici musteriye ait adresleri gosterir.
+   - "Hareket Ekle"  -> CALL gonderi_hareketi_ekle(...)
+     (gecersiz durum gecisleri veritabani tetikleyicisi tarafindan engellenir)
+   - "Dagitim Gorevi Ata" -> CALL dagitim_gorevi_ata(...)
+     (pasif kuryeye atama yapilamaz)
+   - "Fatura Olustur" -> CALL fatura_olustur(...)
+2) Musteriler
+   - Bireysel / kurumsal musteri listesi, arama (ad / telefon / sirket), silme ve secili musterinin adresleri.
+   - "Yeni Musteri Ekle": kisi + musteri + alt tur + adres kayitlari
+     tek transaction icinde eklenir (tam kalitim kisiti icin).
+3) Fatura ve Odeme
+   - gonderi_fatura_ozeti gorunumu listelenir.
+   - "Odeme Ekle" -> CALL odeme_ekle(...)
+     (onayli odemeler genel toplami asamaz; toplam tamamlanirsa fatura
+     durumu tetikleyici ile "odendi" olur)
+   - "Secili Odemeyi Sil" -> secili odemeyi siler ve fatura durumunu gunceller.
+4) Kurye ve Sefer
+   - Kurye ve sefer listeleri, kuryenin acik dagitim gorevi sayisi.
+   - "Secili Kuryeyi Aktif / Pasif Yap": tamamlanmamis gorevi olan kurye
+     pasife alinmak istendiginde veritabani tetikleyicisi hata dondurur.
+5) Sikayet ve Iade Talepleri
+   - Talep listesi, yeni talep ekleme, talep durumu guncelleme ve silme.
+     (Talebi yalnizca o gonderinin gondericisi veya alicisi acabilir;
+      bu kural da tetikleyici ile kontrol edilir.)
+
+Dosyalar
+--------
+Program.cs              Uygulama giris noktasi
+Veritabani.cs           Baglanti ve sorgu yardimci sinifi
+BaglantiFormu.cs        Baglanti bilgisi penceresi
+AnaForm.cs              Sekmeli ana ekran
+MusteriEkleFormu.cs     Yeni musteri penceresi
+YeniGonderiFormu.cs     Yeni gonderi penceresi

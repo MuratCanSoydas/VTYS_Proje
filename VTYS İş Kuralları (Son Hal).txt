@@ -1,0 +1,55 @@
+NAKLİYE VE KARGO YÖNETİM SİSTEMİ - İŞ KURALLARI (SON HAL)
+
+1- Her kişinin benzersiz bir ID'si, adı, soyadı, benzersiz telefon numarası, benzersiz e-postası ve kayıt tarihi vardır. (Kurumsal müşteriler için ad ve soyad alanları, şirketin yetkili kişisinin adı ve soyadını ifade eder.)
+
+2- Her kişi sistemde yalnızca müşteri ya da yalnızca personel olarak yer alır (ayrık ve tam kalıtım).
+
+3- Her müşteri yalnızca bireysel müşteri ya da yalnızca kurumsal müşteridir (ayrık ve tam kalıtım); bireysel müşteride benzersiz T.C. kimlik numarası, kurumsal müşteride benzersiz vergi numarası ve şirket adı bulunur.
+
+4- Her personelin benzersiz sicil numarası, işe giriş tarihi ve maaşı vardır; her personel yalnızca şube personeli ya da yalnızca kuryedir (ayrık ve tam kalıtım).
+
+5- Şube personelinin görev unvanı ve yetki seviyesi bulunur; kuryenin ehliyet sınıfı ve aktiflik durumu bulunur.
+
+6- Her kişinin en az bir adresi vardır; her adres yalnızca tek bir kişiye aittir. Her adresin adres başlığı, ili, ilçesi, açık adresi ve posta kodu bulunur. (Zorunlu 1..N katılımı veritabanında ertelenebilir kısıt tetikleyicileri ile sağlanır.)
+
+7- Her şubenin benzersiz şube kodu, adı, ili, ilçesi, açık adresi, telefonu ve aktiflik durumu vardır; pasif şubeler yeni gönderi kabul edemez ve varış şubesi olarak seçilemez.
+
+8- Her personel yalnızca tek bir şubede çalışır; bir şubede sıfır veya daha fazla personel çalışabilir.
+
+9- Gönderici ve alıcı aynı müşteri olamaz; her ikisi de sistemde kayıtlı birer müşteridir. Bir müşteri sıfır veya daha fazla gönderide gönderici ya da alıcı olabilir.
+
+10- Her gönderinin benzersiz takip numarası, oluşturulma tarihi, tahmini teslim tarihi, toplam ücreti (KDV hariç), ödeme sorumluluğu (gönderici ödemeli / alıcı ödemeli) ve güncel durumu vardır.
+
+11- Her gönderi tek bir gönderici müşteriye, tek bir alıcı müşteriye, tek bir çıkış şubesine, tek bir varış şubesine ve tek bir teslimat adresine bağlıdır. Teslimat adresi mutlaka o gönderinin alıcı müşterisine ait olmalıdır. Bir şube sıfır veya daha fazla gönderinin çıkış veya varış şubesi olabilir.
+
+12- Her gönderi yalnızca tek bir hizmet türüne tabidir; bir hizmet türü sıfır veya daha fazla gönderide kullanılabilir. Hizmet türünün benzersiz adı, taban ücreti ve birim fiyat (ağırlık/desi başına) bilgisi bulunur.
+
+13- Her gönderide en az bir paket yer alır; her paket yalnızca tek bir gönderiye aittir. (Zorunlu 1..N katılımı veritabanında ertelenebilir kısıt tetikleyicileri ile sağlanır.)
+
+14- Her paketin eni (cm), boyu (cm), yüksekliği (cm), gerçek ağırlığı (kg), hesaplanan desisi ve içerik açıklaması vardır. Desi değeri (en x boy x yükseklik) / 3000 formülü ile hesaplanır.
+
+15- Gönderi durum türleri sistemde tanımlıdır; her durum türünün benzersiz adı ve akış sıra numarası bulunur. Gönderi durumu şu akışı izler: Kabul Edildi -> Transferde (gerekirse) -> Dağıtımda -> Teslim Edildi VEYA İade.
+
+16- Bir gönderiye ait her durum değişikliği; yeni durum türü, işlem zamanı, şubesi, açıklaması ve işlemi yapan personeli ile birlikte hareket geçmişine kaydedilir. Hareket geçmişine yeni kayıt eklendiğinde gönderinin güncel durumu otomatik olarak güncellenir. Bir gönderinin en az bir hareket kaydı bulunur.
+
+17- Her dağıtım görevi tek bir kuryeye ve tek bir gönderiye aittir; bir gönderi için (başarısız teslimat denemeleri durumunda) birden fazla dağıtım görevi oluşturulabilir ve bir kuryeye sıfır veya daha fazla dağıtım görevi atanabilir. Her dağıtım görevinin atanma zamanı ve görev durumu (atandı, dağıtımda, teslim edildi, başarısız) bulunur; teslim edilen görevde teslim zamanı ve teslim alan kişi bilgisi zorunludur. Pasif kuryelere yeni dağıtım görevi atanamaz.
+
+18- Her aracın benzersiz plakası, marka/modeli, maksimum ağırlık kapasitesi (kg), maksimum desi kapasitesi ve aktiflik durumu vardır. Pasif araçlar sefere atanamaz.
+
+19- Her sefer tek bir araçla, tek bir kurye tarafından, bir çıkış şubesinden farklı bir varış şubesine yapılır; bir araç ve bir kurye sıfır veya daha fazla seferde görev alabilir. Her seferin kalkış zamanı, varış zamanı ve sefer durumu (planlandı, yolda, tamamlandı, iptal) kaydedilir. Varış zamanı kalkış zamanından önce olamaz; pasif kuryeye sefer atanamaz.
+
+20- Bir sefere sıfır veya daha fazla gönderi yüklenebilir ve bir gönderi sıfır veya daha fazla sefere dahil edilebilir (M:N ilişki); her yükleme zamanı ve indirme zamanı kaydedilir. İndirme zamanı yükleme zamanından önce olamaz ve bir gönderi mevcut bir seferden indirilmeden başka bir sefere yüklenemez.
+
+21- Bir seferdeki gönderilerin paketlerinin toplam ağırlığı ve toplam desisi, o seferdeki aracın maksimum ağırlık ve maksimum desi kapasitesini aşamaz.
+
+22- Her gönderi için yalnızca tek bir fatura kesilir; her fatura yalnızca tek bir gönderiye aittir (1:1 ilişki).
+
+23- Faturanın benzersiz fatura numarası, kesim tarihi, ara toplamı (gönderi toplam ücretine eşit), KDV tutarı, genel toplamı (ara toplam + KDV) ve durumu (ödeme bekliyor, kısmi ödendi, ödendi, iptal) vardır; iptal edilen fatura silinmez, durumu iptal olarak güncellenir.
+
+24- Bir fatura sıfır veya daha fazla ödeme kaydı ile tahsil edilebilir; her ödeme yalnızca tek bir faturaya aittir ve tutarı, ödeme tarihi, ödeme yöntemi (nakit, kredi kartı, havale/EFT) ile onay durumu bulunur. Bir faturaya yapılan onaylı ödemelerin toplamı fatura genel toplamını aşamaz; toplam tutar genel toplama ulaştığında fatura durumu otomatik olarak "Ödendi" yapılır.
+
+25- Bir gönderi için yalnızca o gönderinin göndericisi veya alıcısı olan müşteri tarafından sıfır veya daha fazla şikayet/iade talebi açılabilir; her talep tek bir gönderiye ve tek bir müşteriye bağlıdır. Her talebin talep türü (şikayet / iade), açıklaması, açılış tarihi ve durumu (açık, inceleniyor, çözüldü, reddedildi) bulunur.
+
+26- Gönderinin toplam ücreti, seçilen hizmet türünün taban ücreti ile içerdiği her paketin ücrete esas ağırlığının (gerçek ağırlık ve desi değerlerinden büyük olanı) hizmet türünün birim fiyatı ile çarpımlarının toplamı olarak hesaplanır.
+
+27- Üzerinde tamamlanmamış dağıtım görevi veya aktif (tamamlanmamış) seferi bulunan kurye pasif duruma alınamaz.
