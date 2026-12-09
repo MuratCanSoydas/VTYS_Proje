@@ -824,6 +824,7 @@ namespace VTYSKargoApp
             this.dgvTalepler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTalepler.Size = new System.Drawing.Size(1152, 330);
             this.dgvTalepler.TabIndex = 0;
+            this.dgvTalepler.SelectionChanged += new System.EventHandler(this.dgvTalepler_SelectionChanged);
             // 
             // grpTalep
             // 

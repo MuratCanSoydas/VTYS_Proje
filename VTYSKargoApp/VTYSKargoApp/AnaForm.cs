@@ -47,12 +47,28 @@ namespace VTYSKargoApp
 
         private long SeciliId(DataGridView izgara, string kolonAdi)
         {
-            if (izgara.CurrentRow == null)
+            DataGridViewRow satir = izgara.SelectedRows.Count > 0 ? izgara.SelectedRows[0] : izgara.CurrentRow;
+            if (satir == null)
                 return -1;
-            object deger = izgara.CurrentRow.Cells[kolonAdi].Value;
+            object deger = satir.Cells[kolonAdi].Value;
             if (deger == null || deger == DBNull.Value)
                 return -1;
             return Convert.ToInt64(deger);
+        }
+
+        private void SatirSec(DataGridView izgara, string kolonAdi, long hedefId)
+        {
+            foreach (DataGridViewRow satir in izgara.Rows)
+            {
+                object deger = satir.Cells[kolonAdi].Value;
+                if (deger != null && deger != DBNull.Value && Convert.ToInt64(deger) == hedefId)
+                {
+                    izgara.ClearSelection();
+                    satir.Selected = true;
+                    izgara.CurrentCell = satir.Cells[0];
+                    break;
+                }
+            }
         }
 
         private void CombolariDoldur()
@@ -709,7 +725,9 @@ namespace VTYSKargoApp
                     Veritabani.P("@kurye", kuryeId));
 
                 FiloyuYukle();
+                SatirSec(dgvKuryeler, "kisi_id", kuryeId);
                 KuryeCombosunuDoldur();
+                MessageBox.Show("Kurye aktiflik durumu güncellendi.", "Tamam");
             }
             catch (Exception hata)
             {
@@ -727,6 +745,23 @@ namespace VTYSKargoApp
                 "JOIN gonderi g ON g.gonderi_id = t.gonderi_id " +
                 "JOIN kisi k ON k.kisi_id = t.musteri_id " +
                 "ORDER BY t.talep_id;");
+        }
+
+        private void dgvTalepler_SelectionChanged(object sender, EventArgs e)
+        {
+            DataGridViewRow satir = dgvTalepler.SelectedRows.Count > 0
+                ? dgvTalepler.SelectedRows[0]
+                : dgvTalepler.CurrentRow;
+            if (satir == null)
+                return;
+
+            object durum = satir.Cells["talep_durumu"].Value;
+            if (durum != null && durum != DBNull.Value)
+            {
+                int indeks = cmbTalepDurumu.Items.IndexOf(durum.ToString());
+                if (indeks >= 0)
+                    cmbTalepDurumu.SelectedIndex = indeks;
+            }
         }
 
         private void btnTalepYenile_Click(object sender, EventArgs e)
@@ -782,15 +817,44 @@ namespace VTYSKargoApp
                 MessageBox.Show("Önce bir talep seçin.", "Bilgi");
                 return;
             }
+            if (cmbTalepDurumu.SelectedItem == null)
+            {
+                MessageBox.Show("Yeni talep durumunu seçin.", "Bilgi");
+                return;
+            }
+
+            string yeniDurum = cmbTalepDurumu.SelectedItem.ToString();
+            string yeniAciklama = txtTalepAciklama.Text.Trim();
 
             try
             {
-                Veritabani.Calistir(
-                    "UPDATE musteri_talebi SET talep_durumu = @durum::talep_durumu_turu WHERE talep_id = @talep;",
-                    Veritabani.P("@durum", cmbTalepDurumu.Text),
-                    Veritabani.P("@talep", talepId));
+                int etkilenen;
+                if (yeniAciklama.Length > 0)
+                {
+                    etkilenen = Veritabani.Calistir(
+                        "UPDATE musteri_talebi SET talep_durumu = @durum::talep_durumu_turu, aciklama = @aciklama WHERE talep_id = @talep;",
+                        Veritabani.P("@durum", yeniDurum),
+                        Veritabani.P("@aciklama", yeniAciklama),
+                        Veritabani.P("@talep", talepId));
+                    txtTalepAciklama.Clear();
+                }
+                else
+                {
+                    etkilenen = Veritabani.Calistir(
+                        "UPDATE musteri_talebi SET talep_durumu = @durum::talep_durumu_turu WHERE talep_id = @talep;",
+                        Veritabani.P("@durum", yeniDurum),
+                        Veritabani.P("@talep", talepId));
+                }
+
+                if (etkilenen == 0)
+                {
+                    MessageBox.Show("Güncellenecek talep kaydı bulunamadı.", "Bilgi");
+                    return;
+                }
 
                 TalepleriYukle();
+                SatirSec(dgvTalepler, "talep_id", talepId);
+                MessageBox.Show("Talep güncellendi.", "Tamam");
             }
             catch (Exception hata)
             {
